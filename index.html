@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO & META TAGS -->
+    <title>TRIPS DIY — Tourism Route & Interactive Planning System</title>
+    <meta name="description" content="WebGIS interaktif untuk perencanaan wisata di Daerah Istimewa Yogyakarta. Temukan destinasi, hotel, dan rute optimal dalam satu peta.">
+    <meta name="author" content="Abila Krisna Wardana">
+    
+    <!-- OpenGraph untuk preview sosial media -->
+    <meta property="og:title" content="TRIPS DIY — Plan smarter, explore Yogyakarta">
+    <meta property="og:description" content="WebGIS interaktif dengan data spasial lengkap — 1.591 destinasi wisata, 6.918 akomodasi, hub transportasi DIY.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    
+    <!-- Style-style -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/landing.css">
+    
+    <!-- Favicon sederhana -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23B5643E%22/></svg>">
+</head>
+<body>
+
+    <!-- 1. NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="navbar-logo">
+                TRIPS DIY<span class="logo-accent"></span>
+            </a>
+            
+            <ul class="navbar-menu">
+                <li><a href="#masalah">Fitur</a></li>
+                <li><a href="#analisis">Analisis</a></li>
+                <li><a href="#panduan">Panduan</a></li>
+            </ul>
+            
+            <a href="map.html" class="btn btn-primary">
+                Buka Peta
+                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M13 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-eyebrow">
+                    <span class="hero-eyebrow-dot"></span>
+                    Yogyakarta Tourism WebGIS
+                </span>
+                
+                <h1 class="hero-title">
+                    Plan smarter,<br>
+                    <em>explore Yogyakarta.</em>
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Sistem perencanaan wisata berbasis peta interaktif — <strong>temukan destinasi, hotel terdekat, dan rute optimal</strong> dari titik kedatanganmu di Daerah Istimewa Yogyakarta.
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="map.html" class="btn btn-primary btn-lg">
+                        Jelajahi Peta
+                        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M13 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#panduan" class="btn btn-secondary btn-lg">
+                        Lihat Panduan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- 3. STATISKA BAR -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid stagger-children fade-in">
+                
+                <!-- Stat 1: Destinasi Wisata — ikon pin -->
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M16 2 C10 2 5 7 5 13 c0 8 11 17 11 17 s11-9 11-17 c0-6-5-11-11-11z"/>
+                        <circle cx="16" cy="13" r="4"/>
+                    </svg>
+                    <div class="stat-number">1.591</div>
+                    <div class="stat-label">Destinasi Wisata</div>
+                </div>
+                
+                <!-- Stat 2: Hotel & Penginapan -->
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 22 V10 M3 16 H29 V22 M29 22 V16 M3 22 V26 M29 22 V26"/>
+                        <path d="M9 16 V13 C9 12 10 11 11 11 H17 C18 11 19 12 19 13 V16"/>
+                    </svg>
+                    <div class="stat-number">6.918</div>
+                    <div class="stat-label">Hotel & Penginapan</div>
+                </div>
+                
+                <!-- Stat 3: Hub Transportasi -->
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="7" y="4" width="18" height="22" rx="3"/>
+                        <path d="M7 18 H25"/>
+                        <circle cx="12" cy="22" r="1.5" fill="currentColor"/>
+                        <circle cx="20" cy="22" r="1.5" fill="currentColor"/>
+                        <path d="M11 26 L9 30 M21 26 L23 30"/>
+                    </svg>
+                    <div class="stat-number">590</div>
+                    <div class="stat-label">Hub Transportasi</div>
+                </div>
+                
+                <!-- Stat 4: Kab/Kota -->
+                <div class="stat-item">
+                    <svg class="stat-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 8 L12 5 L20 8 L28 5 V24 L20 27 L12 24 L4 27 Z"/>
+                        <path d="M12 5 V24 M20 8 V27"/>
+                    </svg>
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Kabupaten / Kota</div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. SECTION: MASALAH YANG DIPECAHKAN -->
+    <section class="section" id="masalah">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-eyebrow">Masalah yang dipecahkan</span>
+                <h2 class="section-title">
+                    Informasi tersebar, <em>perencanaan jadi ribet.</em>
+                </h2>
+                <p class="section-lead">
+                    Data lokasi wisata, hotel, dan transportasi di Yogyakarta belum terintegrasi dalam satu platform spasial. TRIPS DIY hadir sebagai solusi satu pintu.
+                </p>
+            </div>
+            
+            <div class="problem-grid stagger-children fade-in">
+                
+                <!-- Kartu 1: Data Tersebar -->
+                <div class="problem-card">
+                    <div class="problem-icon-wrap">
+                        <svg class="problem-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="8" cy="8" r="3"/>
+                            <circle cx="24" cy="8" r="3"/>
+                            <circle cx="8" cy="24" r="3"/>
+                            <circle cx="24" cy="24" r="3"/>
+                            <circle cx="16" cy="16" r="3" fill="currentColor" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Data Tersebar</h3>
+                    <p class="problem-text">
+                        Informasi wisata, hotel, dan transportasi tersebar di berbagai platform yang tidak terhubung satu sama lain.
+                    </p>
+                </div>
+                
+                <!-- Kartu 2: Rute Tidak Efisien -->
+                <div class="problem-card">
+                    <div class="problem-icon-wrap">
+                        <svg class="problem-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="6" cy="10" r="2.5"/>
+                            <circle cx="26" cy="10" r="2.5"/>
+                            <circle cx="16" cy="22" r="2.5"/>
+                            <path d="M8 11 Q14 14 13 20" stroke-dasharray="2 2"/>
+                            <path d="M24 11 Q18 14 18 20" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Rute Tidak Efisien</h3>
+                    <p class="problem-text">
+                        Tanpa panduan spasial, wisatawan sering mengunjungi destinasi yang berjauhan dalam satu hari — boros waktu, boros bensin.
+                    </p>
+                </div>
+                
+                <!-- Kartu 3: Akses Terbatas -->
+                <div class="problem-card">
+                    <div class="problem-icon-wrap">
+                        <svg class="problem-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="16" cy="16" r="3"/>
+                            <circle cx="16" cy="16" r="8" stroke-dasharray="3 3"/>
+                            <circle cx="16" cy="16" r="13" stroke-dasharray="3 3" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="problem-title">Akses Terbatas</h3>
+                    <p class="problem-text">
+                        Sulit mengetahui destinasi mana yang terjangkau dari bandara, stasiun, atau terminal dalam waktu perjalanan tertentu.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. BANNER FOTO -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-header fade-in">
+                <span class="section-eyebrow banner-eyebrow">Daerah Istimewa Yogyakarta</span>
+                <p class="banner-caption">
+                    Dari pantai selatan hingga lereng Merapi — <em>1.591 destinasi menunggu dijelajahi.</em>
+                </p>
+            </div>
+            
+            <div class="banner-gallery stagger-children fade-in">
+                <!-- Foto 1: Parangtritis -->
+                <figure class="banner-img">
+                    <img src="assets/images/parangtritis.jpg" alt="Pantai Parangtritis" loading="lazy">
+                    <span class="banner-img-label">Pantai Parangtritis</span>
+                </figure>
+                
+                <!-- Foto 2: Prambanan -->
+                <figure class="banner-img">
+                    <img src="assets/images/prambanan.jpg" alt="Candi Prambanan" loading="lazy">
+                    <span class="banner-img-label">Candi Prambanan</span>
+                </figure>
+                
+                <!-- Foto 3: Keraton -->
+                <figure class="banner-img">
+                    <img src="assets/images/keraton.jpg" alt="Keraton Yogyakarta" loading="lazy">
+                    <span class="banner-img-label">Keraton Yogyakarta</span>
+                </figure>
+                
+                <!-- Foto 4: Hutan Pinus Mangunan -->
+                <figure class="banner-img">
+                    <img src="assets/images/pinus-mangunan.jpg" alt="Hutan Pinus Mangunan" loading="lazy">
+                    <span class="banner-img-label">Hutan Pinus Mangunan</span>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. SECTION: ANALISIS SPASIAL -->
+    <section class="analysis" id="analisis">
+        <div class="container">
+            <div class="analysis-grid">
+                
+                <!-- Kolom kiri: daftar fitur -->
+                <div class="fade-in">
+                    <div class="section-header">
+                        <span class="section-eyebrow">Analisis Spasial</span>
+                        <h2 class="section-title">
+                            Tiga alat analisis. <em>Satu peta interaktif.</em>
+                        </h2>
+                        <p class="section-lead">
+                            TRIPS DIY mengimplementasikan fitur analisis spasial yang membantu wisatawan merencanakan perjalanan secara saintifik — bukan sekadar menebak.
+                        </p>
+                    </div>
+                    
+                    <ul class="analysis-list">
+                        <li class="analysis-item">
+                            <span class="analysis-num">01</span>
+                            <div>
+                                <h3 class="analysis-item-title">Buffer / Radius</h3>
+                                <p class="analysis-item-desc">
+                                    Klik destinasi pilihanmu, atur radius pencarian, dan sistem akan menampilkan daftar hotel terdekat — diurutkan berdasarkan skor popularitas.
+                                </p>
+                            </div>
+                        </li>
+                        
+                        <li class="analysis-item">
+                            <span class="analysis-num">02</span>
+                            <div>
+                                <h3 class="analysis-item-title">Isochrone / Keterjangkauan</h3>
+                                <p class="analysis-item-desc">
+                                    Pilih hub transportasi, pilih moda (jalan kaki, sepeda, motor), atur durasi — lihat polygon area yang bisa kamu jangkau beserta daftar wisata di dalamnya.
+                                </p>
+                            </div>
+                        </li>
+                        
+                        <li class="analysis-item">
+                            <span class="analysis-num">03</span>
+                            <div>
+                                <h3 class="analysis-item-title">Rute Kunjungan Clustering</h3>
+                                <p class="analysis-item-desc">
+                                    Masukkan jumlah hari kunjungan. Sistem akan mengelompokkan destinasi berdasarkan kedekatan geografis (DBSCAN) dan menyusun rute optimal per hari.
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Kolom kanan: preview SVG ilustratif -->
+                <div class="analysis-preview fade-in">
+                    <!-- SVG ilustrasi peta dengan lingkaran buffer + titik klaster -->
+                    <svg class="analysis-preview-svg" viewBox="0 0 400 500" fill="none">
+                        <!-- Background grid -->
+                        <defs>
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="400" height="500" fill="url(#grid)"/>
+                        
+                        <!-- Polygon isochrone (blob shape) -->
+                        <path d="M 80 150 Q 50 100 100 80 Q 170 60 210 100 Q 250 130 230 180 Q 210 220 150 220 Q 90 210 80 150 Z" 
+                              fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                        
+                        <!-- Buffer circle -->
+                        <circle cx="280" cy="320" r="80" fill="rgba(181, 100, 62, 0.15)" stroke="rgba(181, 100, 62, 0.8)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        
+                        <!-- Route polylines -->
+                        <path d="M 120 380 L 180 420 L 250 400 L 310 440" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+                        
+                        <!-- Titik destinasi -->
+                        <circle cx="150" cy="140" r="5" fill="white"/>
+                        <circle cx="180" cy="110" r="5" fill="white"/>
+                        <circle cx="130" cy="170" r="5" fill="white"/>
+                        <circle cx="200" cy="150" r="5" fill="white"/>
+                        
+                        <!-- Pusat buffer -->
+                        <circle cx="280" cy="320" r="7" fill="rgb(181, 100, 62)"/>
+                        <circle cx="250" cy="300" r="4" fill="white"/>
+                        <circle cx="310" cy="340" r="4" fill="white"/>
+                        <circle cx="290" cy="280" r="4" fill="white"/>
+                        
+                        <!-- Titik rute -->
+                        <circle cx="120" cy="380" r="5" fill="rgb(181, 100, 62)"/>
+                        <circle cx="180" cy="420" r="5" fill="rgb(181, 100, 62)"/>
+                        <circle cx="250" cy="400" r="5" fill="rgb(181, 100, 62)"/>
+                        <circle cx="310" cy="440" r="5" fill="rgb(181, 100, 62)"/>
+                        
+                        <!-- Label text -->
+                        <text x="30" y="40" fill="rgba(255,255,255,0.8)" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="1.5">ISOCHRONE</text>
+                        <text x="200" y="260" fill="rgba(255,255,255,0.8)" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="1.5">BUFFER</text>
+                        <text x="30" y="470" fill="rgba(255,255,255,0.8)" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="1.5">RUTE KUNJUNGAN</text>
+                    </svg>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. SECTION: JELAJAHI PER WILAYAH -->
+    <section class="regions">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-eyebrow">Kabupaten & Kota</span>
+                <h2 class="section-title">
+                    Jelajahi per <em>wilayah.</em>
+                </h2>
+                <p class="section-lead">
+                    Daerah Istimewa Yogyakarta terbagi dalam 5 kabupaten/kota, masing-masing dengan karakter destinasi yang berbeda.
+                </p>
+            </div>
+            
+            <div class="regions-grid stagger-children fade-in">
+                
+                <!--Kota Yogya-->
+                <a href="map.html?kabkot=kota-yogyakarta" class="region-card">
+                    <img class="region-img" src="assets/images/keraton.jpg" alt="Kota Yogyakarta" loading="lazy">
+                    <div class="region-overlay"></div>
+                    <div class="region-content">
+                        <h3 class="region-name">Kota Yogyakarta</h3>
+                        <p class="region-sub">Malioboro, Keraton, Taman Sari, Alun-Alun Kidul</p>
+                        <span class="region-stat">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M5 12h14M13 5l7 7-7 7"/>
+                            </svg>
+                            Lihat di Peta
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Sleman -->
+                <a href="map.html?kabkot=sleman" class="region-card">
+                    <img class="region-img" src="assets/images/prambanan.jpg" alt="Sleman" loading="lazy">
+                    <div class="region-overlay"></div>
+                    <div class="region-content">
+                        <h3 class="region-name">Sleman</h3>
+                        <p class="region-sub">Prambanan, Kaliurang, Merapi</p>
+                    </div>
+                </a>
+                
+                <!-- Bantul -->
+                <a href="map.html?kabkot=bantul" class="region-card">
+                    <img class="region-img" src="assets/images/parangtritis.jpg" alt="Bantul" loading="lazy">
+                    <div class="region-overlay"></div>
+                    <div class="region-content">
+                        <h3 class="region-name">Bantul</h3>
+                        <p class="region-sub">Parangtritis, Hutan Pinus</p>
+                    </div>
+                </a>
+                
+                <!-- Kulon Progo -->
+                <a href="map.html?kabkot=kulon-progo" class="region-card">
+                    <img class="region-img" src="assets/images/kulon-progo.jpg" alt="Kulon Progo" loading="lazy">
+                    <div class="region-overlay"></div>
+                    <div class="region-content">
+                        <h3 class="region-name">Kulon Progo</h3>
+                        <p class="region-sub">Kalibiru, Pantai Glagah</p>
+                    </div>
+                </a>
+                
+                <!-- Gunungkidul -->
+                <a href="map.html?kabkot=gunungkidul" class="region-card">
+                    <img class="region-img" src="assets/images/gunungkidul.jpg" alt="Gunungkidul" loading="lazy">
+                    <div class="region-overlay"></div>
+                    <div class="region-content">
+                        <h3 class="region-name">Gunungkidul</h3>
+                        <p class="region-sub">Pantai Timang, Goa Pindul</p>
+                    </div>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8. SECTION: QUOTE / CLOSING -->
+    <section class="quote">
+        <div class="container">
+            <div class="quote-wrap fade-in">
+                <div class="quote-img">
+                    <img src="assets/images/keraton.jpg" alt="Keraton Yogyakarta" loading="lazy">
+                </div>
+                <div>
+                    <span class="quote-mark">&ldquo;</span>
+                    <p class="quote-text">
+                        TRIPS DIY mengintegrasikan data spasial pariwisata Yogyakarta ke dalam satu platform interaktif — membantu wisatawan merencanakan perjalanan yang <em>efisien dan terinformasi.</em>
+                    </p>
+                    <span class="quote-attribution">TRIPS DIY</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECTION: 3 LANGKAH CARA MENGGUNAKAN -->
+    <section class="steps" id="panduan">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-eyebrow">Cara menggunakan</span>
+                <h2 class="section-title">
+                    Rencanakan perjalananmu<br>
+                    <em>dalam 3 langkah.</em>
+                </h2>
+            </div>
+            
+            <div class="steps-grid stagger-children fade-in">
+                
+                <div class="step-item">
+                    <span class="step-num">01</span>
+                    <h3 class="step-title">Pilih Tujuan</h3>
+                    <p class="step-text">
+                        Filter destinasi berdasarkan jenis wisata (alam/budaya) dan rating minimum. Klik marker untuk melihat detail lengkap — foto, rating, jam buka, dan alamat.
+                    </p>
+                </div>
+                
+                <div class="step-item">
+                    <span class="step-num">02</span>
+                    <h3 class="step-title">Eksplorasi &amp; Filter</h3>
+                    <p class="step-text">
+                        Cari hotel terdekat dengan analisis buffer, atau cek keterjangkauan dari bandara/stasiun/terminal dengan isochrone — disesuaikan moda transportasi.
+                    </p>
+                </div>
+                
+                <div class="step-item">
+                    <span class="step-num">03</span>
+                    <h3 class="step-title">Dapatkan Rute</h3>
+                    <p class="step-text">
+                        Masukkan jumlah hari kunjungan. Sistem akan menyusun rute optimal per hari berdasarkan pengelompokan spasial destinasi — tidak lagi bolak-balik.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 10. CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content fade-in">
+                <h2 class="cta-title">
+                    Mulai jelajahi <em>Yogyakarta.</em>
+                </h2>
+                <p class="cta-lead">
+                    WebGIS interaktif dengan data spasial lengkap — destinasi wisata, hotel, dan transportasi dalam satu peta.
+                </p>
+                <a href="map.html" class="btn btn-on-dark btn-lg">
+                    Buka Peta Sekarang
+                    <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 11. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <h3 class="footer-heading">Terhubung dengan kami</h3>
+                    <p class="footer-desc">
+                        TRIPS DIY adalah proyek WebGIS pariwisata Daerah Istimewa Yogyakarta — mengintegrasikan data spasial dalam satu platform perencanaan perjalanan.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/abila-krisna-wardana/" target="_blank" rel="noopener" class="footer-link">
+                        <svg class="footer-link-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 110-4.13 2.07 2.07 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/>
+                        </svg>
+                        LinkedIn — Abila Krisna Wardana
+                    </a>
+                    <a href="#" class="footer-link" id="github-link">
+                        <svg class="footer-link-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.51 11.51 0 016 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 5.93.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.29 0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+                        </svg>
+                        GitHub — Repository TRIPS DIY
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <span class="footer-logo">TRIPS DIY<span class="logo-accent" style="display:inline-block;width:4px;height:4px;background:var(--color-terracotta);border-radius:50%;margin-left:2px;"></span></span>
+                <span>&copy; 2026 TRIPS DIY. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Script untuk interaksi halaman -->
+    <script src="js/landing.js"></script>
+</body>
+</html>

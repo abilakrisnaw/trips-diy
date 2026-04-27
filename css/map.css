@@ -1,0 +1,1706 @@
+/* map.css — Styling untuk Dashboard Peta (map.html)
+   Berisi:
+   1. Base layout — peta full-screen
+   2. Glassmorphism — sidebar, header, legend
+   3. Komponen form — slider, radio, toggle switch
+   4. Tab navigation
+   5. Custom Leaflet markers (foto thumbnail)
+   6. Popup custom
+   7. Toast notification
+   8. Loading overlay
+   9. Isochrone/buffer visual styling */
+
+
+/* 1. BASE LAYOUT */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: var(--color-cream);
+}
+
+#map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+
+/* 2. UTILITY: GLASSMORPHISM */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+
+/* 3. HEADER BAR */
+.map-header {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+    border-radius: var(--radius-full);
+}
+
+.map-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+    background: rgba(45, 59, 46, 0.08);
+    border-radius: var(--radius-full);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    transition: background var(--transition-fast);
+}
+
+.map-logo:hover {
+    background: rgba(45, 59, 46, 0.15);
+}
+
+.map-logo svg {
+    opacity: 0.6;
+}
+
+.logo-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--color-terracotta);
+    border-radius: 50%;
+    margin-left: 2px;
+    vertical-align: middle;
+    margin-bottom: 3px;
+}
+
+.map-header-stats {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    background: rgba(253, 251, 247, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-forest);
+}
+
+.stat-pill-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+    .map-header-stats {
+        display: none;
+    }
+}
+
+
+/* 4. SIDEBAR */
+.sidebar {
+    position: absolute;
+    top: 80px;
+    left: 16px;
+    bottom: 16px;
+    width: 340px;
+    z-index: 1000;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform var(--transition-base);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 60vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+}
+
+
+/* 5. TAB NAVIGATION (4 tab mode: Filter, Buffer, Isochrone, Rute) */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(232, 225, 212, 0.3);
+}
+
+.tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0.625rem 0.25rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: transparent;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.tab-btn svg {
+    transition: transform var(--transition-fast);
+}
+
+.tab-btn:hover {
+    color: var(--color-forest);
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.tab-btn:hover svg {
+    transform: scale(1.1);
+}
+
+.tab-btn.active {
+    background: var(--color-forest);
+    color: var(--color-cream);
+    box-shadow: 0 2px 8px rgba(45, 59, 46, 0.2);
+}
+
+
+/* 6. SIDEBAR BODY (scrollable) */
+.sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+}
+
+.sidebar-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-body::-webkit-scrollbar-thumb {
+    background: rgba(45, 59, 46, 0.2);
+    border-radius: 4px;
+}
+
+.sidebar-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(45, 59, 46, 0.4);
+}
+
+
+/* 7. TAB PANELS */
+.tab-panel {
+    display: none;
+    animation: fadePanelIn 300ms var(--ease-smooth);
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+@keyframes fadePanelIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.panel-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    margin: 0 0 0.25rem;
+}
+
+.panel-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+
+/* 8. CONTROL SECTIONS */
+.ctrl-section {
+    margin-bottom: 1.25rem;
+}
+
+.ctrl-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.625rem;
+}
+
+.ctrl-value {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-forest);
+    padding: 2px 8px;
+    background: rgba(45, 59, 46, 0.06);
+    border-radius: var(--radius-sm);
+}
+
+.ctrl-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+
+/* 9. RADIO GROUP (untuk kategori, preferensi)*/
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.radio-group-horizontal {
+    flex-direction: row;
+    gap: 0.5rem;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.875rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.radio-group-horizontal .radio-item {
+    flex: 1;
+    justify-content: center;
+}
+
+.radio-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--color-sage);
+}
+
+.radio-item input[type="radio"] {
+    accent-color: var(--color-forest);
+    width: 14px;
+    height: 14px;
+    margin: 0;
+}
+
+.radio-item input[type="radio"]:checked + span {
+    color: var(--color-forest);
+    font-weight: 600;
+}
+
+.radio-group-horizontal .radio-item input[type="radio"] {
+    display: none;
+}
+
+.radio-group-horizontal .radio-item:has(input:checked) {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.radio-group-horizontal .radio-item:has(input:checked) span {
+    color: var(--color-cream);
+}
+
+
+/* 10. SLIDER (range input)*/
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(45, 59, 46, 0.15);
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--color-forest);
+    border: 3px solid var(--color-cream);
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(45, 59, 46, 0.2);
+    transition: transform var(--transition-fast);
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.slider::-webkit-slider-thumb:active {
+    cursor: grabbing;
+    transform: scale(1.25);
+}
+
+.slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--color-forest);
+    border: 3px solid var(--color-cream);
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(45, 59, 46, 0.2);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.375rem;
+    font-size: 0.6875rem;
+    color: var(--color-text-light);
+}
+
+
+/* 11. TOGGLE SWITCH (untuk layer on/off)*/
+.toggle-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 0.875rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.toggle-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.color-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 34px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    background: rgba(45, 59, 46, 0.2);
+    border-radius: 999px;
+    transition: background var(--transition-fast);
+}
+
+.switch-slider::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform var(--transition-fast);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.switch input:checked + .switch-slider {
+    background: var(--color-forest);
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(14px);
+}
+
+
+/* 12. BASEMAP SWITCHER */
+.basemap-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.basemap-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.basemap-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--color-sage);
+}
+
+.basemap-btn.active {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.basemap-preview {
+    width: 100%;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Preview color untuk masing-masing basemap */
+.basemap-street {
+    background: linear-gradient(135deg, #f0e4d3 0%, #c9d8b6 50%, #a8c4e8 100%);
+}
+.basemap-dark {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+.basemap-satellite {
+    background: linear-gradient(135deg, #3d5a2d 0%, #5a7340 30%, #3a5a6d 65%, #2a4060 100%);
+}
+
+
+/* 13. BUTTONS (di sidebar)*/
+.btn-full {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary-flat {
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border: none;
+}
+
+.btn-primary-flat:hover:not(:disabled) {
+    background: #1A1F1B;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(45, 59, 46, 0.3);
+}
+
+.btn-primary-flat:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-secondary-flat {
+    background: transparent;
+    color: var(--color-forest);
+    border: 1px solid var(--color-border-strong);
+}
+
+.btn-secondary-flat:hover {
+    background: rgba(45, 59, 46, 0.05);
+    border-color: var(--color-forest);
+}
+
+/* Tombol "Tandai Titik di Peta" */
+.btn-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.625rem 1rem;
+    background: var(--color-terracotta);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-mark:hover {
+    background: #9d5436;
+    transform: translateY(-1px);
+}
+
+.btn-mark.active {
+    background: #9d5436;
+    animation: markPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes markPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(181, 100, 62, 0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(181, 100, 62, 0); }
+}
+
+
+/* 14. SELECT INPUT (dropdown) */
+.select-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235C6A4A' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2rem;
+    transition: border-color var(--transition-fast);
+}
+
+.select-input:hover {
+    border-color: var(--color-sage);
+}
+
+.select-input:focus {
+    outline: none;
+    border-color: var(--color-forest);
+}
+
+
+/* 15. "atau" DIVIDER */
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0.75rem 0;
+    color: var(--color-text-light);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.or-divider::before,
+.or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+}
+
+
+/* 16. SOURCE CHIP (titik terpilih ditampilkan sebagai chip) */
+.source-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(45, 59, 46, 0.08);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.8125rem;
+    color: var(--color-forest);
+}
+
+.source-chip-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-terracotta);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.source-chip-text {
+    flex: 1;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.source-chip-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: rgba(45, 59, 46, 0.1);
+    border-radius: 50%;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.source-chip-close:hover {
+    background: var(--color-terracotta);
+    color: white;
+}
+
+
+/* 17. MODA TRANSPORTASI (3 tombol: jalan, sepeda, motor) */
+.moda-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.moda-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.625rem 0.25rem;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.moda-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-forest);
+}
+
+.moda-btn.active {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.moda-group-small .moda-btn {
+    flex-direction: row;
+    justify-content: center;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+}
+
+
+/* 18. INFO BOX (untuk hint/catatan) */
+.info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(138, 154, 123, 0.12);
+    border-left: 3px solid var(--color-sage);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--color-forest);
+    margin-bottom: 1.25rem;
+}
+
+.info-box svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-moss);
+}
+
+
+/* 19. RESULTS AREA (daftar hasil analisis) */
+.results-area {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+}
+
+.results-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    margin: 0;
+}
+
+.results-count {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-cream);
+    background: var(--color-forest);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    min-width: 24px;
+    text-align: center;
+}
+
+.results-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin: 0 0 0.625rem;
+}
+
+.results-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.result-item:hover {
+    background: white;
+    border-color: var(--color-sage);
+    transform: translateX(2px);
+}
+
+.result-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-item-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+}
+
+.result-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.result-rating-star {
+    color: #f59e0b;
+    font-size: 0.75rem;
+}
+
+.result-distance {
+    font-weight: 500;
+    color: var(--color-forest);
+}
+
+
+/* 20. ROUTE DAYS (daftar rute per hari) */
+.route-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.375rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.route-summary-item {
+    padding: 0.5rem;
+    background: rgba(45, 59, 46, 0.06);
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.route-summary-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.route-summary-value {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-forest);
+}
+
+.route-days {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.route-day {
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    border-left: 3px solid var(--day-color, var(--color-forest));
+}
+
+.route-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.route-day-title {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-forest);
+}
+
+.route-day-stats {
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.route-stops {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    font-size: 0.75rem;
+}
+
+.route-stop {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.route-stop:hover {
+    color: var(--color-terracotta);
+}
+
+.route-stop-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: var(--day-color, var(--color-forest));
+    color: white;
+    font-size: 0.625rem;
+    font-weight: 700;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+/* 21. TOAST NOTIFICATION (Muncul dari atas, auto-hide setelah beberapa detik) */
+.toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-200%);
+    z-index: 2000;
+    padding: 0.875rem 1.5rem;
+    background: var(--color-forest);
+    color: var(--color-cream);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: 0 10px 40px rgba(45, 59, 46, 0.3);
+    transition: transform var(--transition-base);
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.toast-success { background: #2d5a3a; }
+.toast.toast-error   { background: #8b2f2f; }
+.toast.toast-warning { background: #B5643E; }
+
+
+/* 22. CROSSHAIR HINT (saat mode tandai titik aktif) */
+.crosshair-hint {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100%);
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    background: #f59e0b;
+    color: #1a1a1a;
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+    opacity: 0;
+    transition: all var(--transition-base);
+    pointer-events: none;
+}
+
+.crosshair-hint.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.crosshair-hint kbd {
+    padding: 1px 5px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 3px;
+    font-size: 0.6875rem;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* Cursor crosshair saat mode tandai aktif */
+.map-marking-mode {
+    cursor: crosshair !important;
+}
+.map-marking-mode .leaflet-interactive {
+    cursor: crosshair !important;
+}
+
+
+/* 23. LOADING OVERLAY */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: var(--color-cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 400ms var(--ease-smooth);
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 42px;
+    height: 42px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-forest);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-forest);
+    font-weight: 500;
+    margin: 0;
+}
+
+.loading-subtext {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin: 0.25rem 0 0;
+}
+
+
+/* 24. LEGEND (kanan bawah) */
+.legend {
+    position: absolute;
+    bottom: 24px;
+    right: 16px;
+    z-index: 1000;
+    border-radius: var(--radius-md);
+    padding: 0.625rem 0.875rem;
+    min-width: 160px;
+    transition: all var(--transition-base);
+}
+
+.legend-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-title {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.legend-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    color: var(--color-text-muted);
+    transition: all var(--transition-fast);
+}
+
+.legend-toggle:hover {
+    color: var(--color-forest);
+}
+
+.legend.collapsed .legend-toggle svg {
+    transform: rotate(180deg);
+}
+
+.legend-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+    max-height: 300px;
+    overflow: hidden;
+    transition: max-height var(--transition-base), margin-top var(--transition-base);
+}
+
+.legend.collapsed .legend-body {
+    max-height: 0;
+    margin-top: 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--color-text);
+}
+
+.legend-marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-marker-custom {
+    background: var(--color-terracotta);
+    position: relative;
+}
+
+.legend-marker-custom::before {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+/* -LEAFLET OVERRIDES- */
+
+
+/* 25. CUSTOM MARKER (Foto Thumbnail Circle destinasi wisata) */
+.marker-photo {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    background-size: cover;
+    background-position: center;
+    transition: transform 150ms var(--ease-bounce);
+    cursor: pointer;
+}
+
+.marker-photo:hover {
+    transform: scale(1.2);
+    z-index: 1000 !important;
+}
+
+/* Border color per kategori */
+.marker-wisata-alam {
+    border-color: var(--color-moss);
+}
+.marker-wisata-budaya {
+    border-color: #6B5FB3;
+}
+
+/* Marker terpilih — glow border */
+.marker-selected {
+    border-color: var(--color-terracotta) !important;
+    box-shadow: 0 0 0 4px rgba(181, 100, 62, 0.3), 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Marker hotel sederhana (huruf H) */
+.marker-hotel {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-terracotta);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* Marker transportasi (icon bus) */
+.marker-transport {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #4A6FA5;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* Marker kustom (titik user) */
+.marker-custom {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-terracotta);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(181, 100, 62, 0.5);
+    cursor: move;
+    animation: markerPop 0.4s var(--ease-bounce);
+}
+
+@keyframes markerPop {
+    0%   { transform: scale(0); }
+    60%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+
+/* 26. MARKER CLUSTER (Leaflet.markercluster override) */
+.marker-cluster {
+    background: rgba(45, 59, 46, 0.7) !important;
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 700;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.marker-cluster div {
+    background: transparent !important;
+    color: white;
+    font-family: var(--font-body) !important;
+    font-weight: 700 !important;
+}
+
+.marker-cluster span {
+    line-height: 30px !important;
+}
+
+
+/* 27. CUSTOM POPUP (Glassmorphism style untuk popup destinasi wisata) */
+.leaflet-popup-content-wrapper {
+    background: rgba(253, 251, 247, 0.95) !important;
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-radius: var(--radius-lg) !important;
+    box-shadow: 0 10px 40px rgba(45, 59, 46, 0.2) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.leaflet-popup-content {
+    margin: 0 !important;
+    width: 280px !important;
+    font-family: var(--font-body);
+}
+
+.leaflet-popup-tip {
+    background: rgba(253, 251, 247, 0.95) !important;
+}
+
+.leaflet-popup-close-button {
+    color: white !important;
+    font-size: 20px !important;
+    padding: 6px 8px !important;
+    width: auto !important;
+    height: auto !important;
+    background: rgba(0,0,0,0.4) !important;
+    border-radius: 50% !important;
+    top: 8px !important;
+    right: 8px !important;
+    z-index: 10 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    width: 26px !important;
+    height: 26px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.popup-custom {
+    font-family: var(--font-body);
+    color: var(--color-text);
+}
+
+.popup-image {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    background: var(--color-cream-dark);
+    background-size: cover;
+    background-position: center;
+}
+
+.popup-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-full);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.popup-body {
+    padding: 0.875rem 1rem 1rem;
+}
+
+.popup-title {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-forest);
+    margin: 0 0 0.375rem;
+    line-height: 1.2;
+}
+
+.popup-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    margin-bottom: 0.625rem;
+}
+
+.popup-rating-stars {
+    color: #f59e0b;
+    letter-spacing: -1px;
+}
+
+.popup-rating-count {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.popup-popularitas {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(45, 59, 46, 0.08);
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-moss);
+    margin-bottom: 0.75rem;
+}
+
+.popup-details {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin-bottom: 0.875rem;
+}
+
+.popup-detail-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 2px 0;
+}
+
+.popup-detail-label {
+    font-weight: 500;
+    color: var(--color-text);
+    min-width: 52px;
+}
+
+.popup-detail-value {
+    flex: 1;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.popup-btn {
+    flex: 1;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    transition: all var(--transition-fast);
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.popup-btn-primary {
+    background: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.popup-btn-primary:hover {
+    background: #1a1f1b;
+}
+
+.popup-btn-secondary {
+    background: transparent;
+    color: var(--color-forest);
+    border: 1px solid var(--color-border-strong);
+}
+
+.popup-btn-secondary:hover {
+    background: rgba(45, 59, 46, 0.05);
+}
+
+
+/* 28. LEAFLET ZOOM CONTROL OVERRIDE */
+.leaflet-control-zoom {
+    border: none !important;
+    border-radius: var(--radius-md) !important;
+    overflow: hidden;
+    box-shadow: var(--glass-shadow) !important;
+}
+
+.leaflet-control-zoom a {
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    color: var(--color-forest) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    transition: all var(--transition-fast);
+}
+
+.leaflet-control-zoom a:last-child {
+    border-bottom: none !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--color-forest) !important;
+}
+
+/* Sesuaikan posisi zoom agar tidak tertutup sidebar */
+.leaflet-top.leaflet-right {
+    top: 80px;
+}
+
+/* Scale control styling */
+.leaflet-control-scale-line {
+    background: rgba(253, 251, 247, 0.85) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-border) !important;
+    border-top: none !important;
+    color: var(--color-forest) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 500 !important;
+    padding: 2px 6px !important;
+}
+
+/* Attribution styling */
+.leaflet-control-attribution {
+    background: rgba(253, 251, 247, 0.7) !important;
+    backdrop-filter: blur(8px);
+    font-size: 0.625rem !important;
+    padding: 2px 8px !important;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0 !important;
+}
+
+
+/* 29. LAYER VISUALS (Buffer circle, Isochrone polygon, Route polyline) */
+.buffer-circle-path {
+    stroke: var(--color-terracotta) !important;
+    fill: var(--color-terracotta) !important;
+    fill-opacity: 0.12 !important;
+    stroke-width: 2 !important;
+    stroke-dasharray: 6 4 !important;
+}
+
+.isochrone-path {
+    stroke: #4A6FA5 !important;
+    fill: #4A6FA5 !important;
+    fill-opacity: 0.18 !important;
+    stroke-width: 2 !important;
+}
+
+
+/* 30. MOBILE ADJUSTMENTS */
+@media (max-width: 768px) {
+    .map-header {
+        left: 12px;
+        transform: none;
+        gap: 0.5rem;
+        padding: 0.375rem;
+    }
+    
+    .legend {
+        bottom: calc(60vh + 16px);
+        right: 12px;
+    }
+    
+    .leaflet-top.leaflet-right {
+        top: 64px;
+    }
+    
+    .tabs {
+        padding: 0.375rem;
+    }
+    
+    .tab-btn {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.625rem;
+    }
+}
+
+/* PATCH: SIDEBAR MOBILE COLLAPSE */
+
+/* Drag handle — hanya muncul di mobile */
+.sidebar-handle {
+    display: none;
+    position: relative;
+    height: 22px;
+    cursor: grab;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.sidebar-handle::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(45, 59, 46, 0.28);
+    transition: background var(--transition-fast), width var(--transition-fast);
+}
+
+.sidebar-handle:hover::before {
+    background: rgba(45, 59, 46, 0.45);
+    width: 56px;
+}
+
+.sidebar-handle:active {
+    cursor: grabbing;
+}
+
+
+/* Mobile-only: override sidebar layout dan aktifkan handle */
+@media (max-width: 768px) {
+
+    .sidebar {
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 75vh;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        /* state default mobile = expanded */
+        transform: translateY(0);
+        transition: transform 320ms var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1));
+    }
+
+    /* Drag handle muncul di mobile */
+    .sidebar-handle {
+        display: block;
+    }
+
+    /* State collapsed — sidebar nyaris tersembunyi, hanya tab bar yang kelihatan */
+    /* Tinggi tab bar (.tabs) ≈ 60px + handle 22px = 82px */
+    .sidebar.collapsed {
+        transform: translateY(calc(100% - 82px));
+    }
+
+    /* Saat collapsed, body sidebar tidak menerima pointer (cegah scroll bocor ke peta) */
+    .sidebar.collapsed .sidebar-body {
+        pointer-events: none;
+    }
+
+    /* Tap pada tab saat collapsed → otomatis expand (tetap bisa diklik karena tab di luar sidebar-body) */
+    .sidebar.collapsed .tabs {
+        pointer-events: auto;
+    }
+
+    /* Sidebar body lebih ringkas di mobile */
+    .sidebar-body {
+        padding: 1rem;
+    }
+
+    /* Sembunyikan tooltip helper teks "tap handle" setelah dipakai sekali */
+    .sidebar-handle-hint {
+        display: none;
+    }
+}
+
+
+/* Desktop: pastikan handle tidak muncul */
+@media (min-width: 769px) {
+    .sidebar-handle {
+        display: none !important;
+    }
+    /* Reset class .collapsed kalau-kalau resize dari mobile ke desktop */
+    .sidebar.collapsed {
+        transform: none;
+    }
+}
